@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEOF ELECTRONIC — Premium Electronics & Accessories</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<!-- Bootstrap 5.3 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+<style>
+:root{
+  --bg-900: #0a0e14;
+  --bg-800: #121820;
+  --panel: rgba(255,255,255,0.03);
+  --muted: #a0a8b0;
+  --text: #e9f0f5;
+  --primary: #3a86ff;
+  --primary-hover: #5fa0ff;
+  --accent: #ff6b6b;
+  --glass-shadow: 0 6px 30px rgba(0,0,0,0.7);
+  --radius: 12px;
+}
+body {
+  background: linear-gradient(180deg, var(--bg-900), var(--bg-800));
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+}
+a { color: var(--primary); text-decoration: none; }
+a:hover { color: var(--primary-hover); }
+.navbar {
+  background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.6);
+  margin-top: 14px;
+  backdrop-filter: blur(10px);
+}
+.brand-logo {
+  width:48px; height:48px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  background: linear-gradient(135deg, rgba(58,134,255,0.15), rgba(255,107,107,0.1));
+  color: var(--primary);
+  font-weight:800;
+  font-size: 1.2rem;
+}
+.nav-link { color: var(--muted) !important; }
+.nav-link:hover, .nav-link.active { color: var(--primary-hover) !important; text-shadow:0 0 8px rgba(58,134,255,0.15);}
+.btn-primary {
+  background: linear-gradient(90deg, var(--primary), var(--primary-hover));
+  color: white; border: none; border-radius: 10px; font-weight: 600;
+  box-shadow: 0 6px 28px rgba(58,134,255,0.15), 0 0 16px rgba(255,255,255,0.05) inset;
+  transition: all 0.3s ease;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(58,134,255,0.25), 0 0 16px rgba(255,255,255,0.05) inset;
+}
+.btn-outline {
+  background: transparent; color: var(--primary);
+  border: 1px solid rgba(58,134,255,0.25);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+.btn-outline:hover {
+  background: rgba(58,134,255,0.1);
+  border-color: rgba(58,134,255,0.5);
+  color: var(--primary-hover);
+}
+.hero-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.02));
+  border-radius: 14px; padding: 28px; box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255,255,255,0.05);
+}
+.tag { 
+  display: inline-block; 
+  padding: 6px 12px; 
+  border-radius: 999px; 
+  color: var(--accent); 
+  background: rgba(255,107,107,0.1);
+  font-weight: 600; 
+  font-size: 13px; 
+}
+.product-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.1));
+  border-radius: 12px; 
+  padding: 18px; 
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.7); 
+  border: 1px solid rgba(255,255,255,0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.product-card:hover { 
+  transform: translateY(-5px);
+  box-shadow: 0 15px 50px rgba(0,0,0,0.8);
+}
+.product-image { 
+  width: 140px; 
+  height: 140px; 
+  object-fit: cover; 
+  border-radius: 50%; 
+  border: 2px solid rgba(58,134,255,0.1);
+  margin: 0 auto 15px;
+}
+.section-card { 
+  background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(0,0,0,0.08)); 
+  border-radius: 12px; 
+  padding: 20px; 
+  box-shadow: 0 10px 32px rgba(0,0,0,0.65);
+  border: 1px solid rgba(255,255,255,0.05);
+}
+.panel-muted { color: var(--muted); }
+.service-card { 
+  background: linear-gradient(180deg, rgba(0,0,0,0.03), rgba(255,255,255,0.01)); 
+  border-radius: 10px; 
+  padding: 18px; 
+  height: 100%; 
+  border: 1px solid rgba(58,134,255,0.05);
+  transition: transform 0.3s ease;
+}
+.service-card:hover {
+  transform: translateY(-3px);
+}
+.service-card .fa-2x { color: var(--primary); }
+.price { color: var(--primary); font-weight: 700; font-size: 1.2rem; }
+.old-price { color: var(--muted); text-decoration: line-through; font-size: 0.9rem; }
+.rating { color: gold; margin-bottom: 10px; }
+footer { margin-top: 30px; color: var(--muted); }
+.chip {
+  display: inline-block;
+  padding: 4px 10px;
+  background: rgba(58,134,255,0.1);
+  color: var(--primary);
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 30px;
+  align-items: center;
+}
+.product-grid { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); 
+  gap: 20px; 
+}
+.feature-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(58,134,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 15px;
+  color: var(--primary);
+  font-size: 1.5rem;
+}
+@media (max-width: 992px) { 
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-card {
+    text-align: center;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg px-3">
+  <div class="container">
+    <a class="d-flex align-items-center text-decoration-none" href="#">
+      <div class="brand-logo me-3">GE</div>
+      <div>
+        <h5 class="mb-0" style="color:var(--text)">GEOF ELECTRONIC</h5>
+        <small class="d-block panel-muted">Premium Electronics & Accessories</small>
+      </div>
+    </a>
+    <button class="navbar-toggler btn btn-outline" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <i class="fa-solid fa-bars" style="color:var(--primary)"></i>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+      <ul class="navbar-nav align-items-lg-center">
+        <li class="nav-item"><a class="nav-link px-3" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link px-3" href="#products">Products</a></li>
+        <li class="nav-item"><a class="nav-link px-3" href="#services">Services</a></li>
+        <li class="nav-item"><a class="btn btn-primary ms-lg-3" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="container my-5">
+  <div class="hero-card">
+    <div class="hero-grid">
+      <div>
+        <span class="tag">Premium Electronics</span>
+        <h2 class="mt-3">Elevate Your Digital Lifestyle</h2>
+        <p class="lead panel-muted">Discover cutting-edge electronics and premium accessories designed to enhance your everyday tech experience.</p>
+        <div class="mt-3 d-flex flex-wrap gap-2 justify-content-center justify-content-lg-start">
+          <a href="#products" class="btn btn-primary">Shop Now</a>
+          <a href="#about" class="btn btn-outline">Learn More →</a>
+        </div>
+      </div>
+      <aside class="product-card">
+        <img src="https://images.unsplash.com/photo-1605236453806-6ff36851218e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" alt="Wireless Earbuds" class="product-image mb-3">
+        <h5>Wireless Earbuds Pro</h5>
+        <small class="d-block panel-muted mb-2">Noise Cancelling</small>
+        <div class="chip mb-2">Best Seller</div>
+        <div class="rating">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+        </div>
+        <div class="price mb-3">$89.99 <span class="old-price ms-1">$119.99</span></div>
+        <a href="#" class="btn btn-primary btn-sm"><i class="fa-solid fa-cart-shopping me-1"></i>Add to Cart</a>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main class="container mb-5">
+
+  <!-- ABOUT -->
+  <section id="about" class="mb-5">
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="section-card">
+          <h3>About GEOF ELECTRONIC</h3>
+          <p class="panel-muted small">Your Trusted Electronics Partner Since 2015</p>
+          <p>At GEOF ELECTRONIC, we're passionate about bringing you the latest in technology with a focus on quality, innovation, and customer satisfaction. Our carefully curated selection of electronics and accessories is designed to enhance your digital lifestyle.</p>
+          <div class="row mt-4">
+            <div class="col-md-6">
+              <ul class="panel-muted">
+                <li><i class="fas fa-check text-primary me-2"></i>2-year warranty on all products</li>
+                <li><i class="fas fa-check text-primary me-2"></i>Fast and free shipping</li>
+                <li><i class="fas fa-check text-primary me-2"></i>24/7 customer support</li>
+              </ul>
+            </div>
+            <div class="col-md-6">
+              <ul class="panel-muted">
+                <li><i class="fas fa-check text-primary me-2"></i>Eco-friendly packaging</li>
+                <li><i class="fas fa-check text-primary me-2"></i>30-day money-back guarantee</li>
+                <li><i class="fas fa-check text-primary me-2"></i>Secure payment options</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="section-card h-100">
+          <h5>Why Choose Us?</h5>
+          <div class="d-flex align-items-center mb-3">
+            <div class="feature-icon">
+              <i class="fas fa-award"></i>
+            </div>
+            <div class="ms-3">
+              <h6 class="mb-0">Premium Quality</h6>
+              <p class="panel-muted small mb-0">Rigorous quality testing</p>
+            </div>
+          </div>
+          <div class="d-flex align-items-center mb-3">
+            <div class="feature-icon">
+              <i class="fas fa-shipping-fast"></i>
+            </div>
+            <div class="ms-3">
+              <h6 class="mb-0">Fast Delivery</h6>
+              <p class="panel-muted small mb-0">Free shipping over $75</p>
+            </div>
+          </div>
+          <div class="d-flex align-items-center">
+            <div class="feature-icon">
+              <i class="fas fa-headset"></i>
+            </div>
+            <div class="ms-3">
+              <h6 class="mb-0">Expert Support</h6>
+              <p class="panel-muted small mb-0">Always here to help</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products" class="mb-5">
+    <h3 class="mb-4">Featured Products</h3>
+    <div class="product-grid">
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1605236453806-6ff36851218e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" alt="Wireless Earbuds" class="product-image">
+        <h5>Wireless Earbuds Pro</h5>
+        <small class="panel-muted">Noise Cancelling</small>
+        <div class="rating mt-2">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+        </div>
+        <div class="price my-3">$89.99</div>
+        <a href="#" class="btn btn-primary btn-sm">Add to Cart</a>
+      </div>
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" alt="Smart Watch" class="product-image">
+        <h5>Smart Watch Series 5</h5>
+        <small class="panel-muted">Fitness & Health Tracking</small>
+        <div class="rating mt-2">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+        </div>
+        <div class="price my-3">$199.99 <span class="old-price ms-1">$249.99</span></div>
+        <a href="#" class="btn btn-primary btn-sm">Add to Cart</a>
+      </div>
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1605789538467-f715d58e03f9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" alt="Phone Case" class="product-image">
+        <h5>Premium Phone Case</h5>
+        <small class="panel-muted">Shockproof Protection</small>
+        <div class="rating mt-2">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <div class="price my-3">$24.99</div>
+        <a href="#" class="btn btn-primary btn-sm">Add to Cart</a>
+      </div>
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" alt="Wireless Charger" class="product-image">
+        <h5>Fast Wireless Charger</h5>
+        <small class="panel-muted">15W Quick Charge</small>
+        <div class="rating mt-2">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+        </div>
+        <div class="price my-3">$34.99 <span class="old-price ms-1">$49.99</span></div>
+        <a href="#" class="btn btn-primary btn-sm">Add to Cart</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="mb-5">
+    <h3 class="mb-4">Our Services</h3>
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="service-card text-center">
+          <div class="mb-3"><i class="fa-solid fa-truck-fast fa-2x"></i></div>
+          <h5>Fast Shipping</h5>
+          <p class="panel-muted small">Free shipping on orders over $75 with 2-3 day delivery</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="service-card text-center">
+          <div class="mb-3"><i class="fa-solid fa-shield-halved fa-2x"></i></div>
+          <h5>Warranty Protection</h5>
+          <p class="panel-muted small">2-year warranty & 30-day money-back guarantee on all products</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="service-card text-center">
+          <div class="mb-3"><i class="fa-solid fa-headset fa-2x"></i></div>
+          <h5>24/7 Support</h5>
+          <p class="panel-muted small">Round-the-clock customer service and technical support</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="mb-5">
+    <div class="section-card">
+      <div class="row">
+        <div class="col-lg-6">
+          <h3>Contact Us</h3>
+          <p class="panel-muted">Have questions? We're here to help!</p>
+          <div class="d-flex align-items-center mb-3">
+            <i class="fas fa-envelope text-primary me-3"></i>
+            <span>support@geofelectronic.com</span>
+          </div>
+          <div class="d-flex align-items-center mb-3">
+            <i class="fas fa-phone text-primary me-3"></i>
+            <span>+1 (555) 123-4567</span>
+          </div>
+          <div class="d-flex align-items-center mb-4">
+            <i class="fas fa-map-marker-alt text-primary me-3"></i>
+            <span>123 Tech Street, Digital City, DC 10101</span>
+          </div>
+          <div class="d-flex gap-3">
+            <a href="#" class="btn btn-outline"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="btn btn-outline"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="btn btn-outline"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-6 mt-4 mt-lg-0">
+          <form>
+            <div class="mb-3">
+              <label for="name" class="form-label">Name</label>
+              <input type="text" class="form-control" id="name" placeholder="Your name" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: var(--text);">
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input type="email" class="form-control" id="email" placeholder="Your email" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: var(--text);">
+            </div>
+            <div class="mb-3">
+              <label for="message" class="form-label">Message</label>
+              <textarea class="form-control" id="message" rows="3" placeholder="Your message" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: var(--text);"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="container text-center py-4 panel-muted">
+  <div class="row align-items-center">
+    <div class="col-md-6 text-md-start mb-3 mb-md-0">
+      © <span id="year"></span> GEOF ELECTRONIC • Premium Electronics & Accessories
+    </div>
+    <div class="col-md-6 text-md-end">
+      <a href="#" class="text-decoration-none panel-muted me-3">Privacy Policy</a>
+      <a href="#" class="text-decoration-none panel-muted me-3">Terms of Service</a>
+      <a href="#" class="text-decoration-none panel-muted">Returns</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
